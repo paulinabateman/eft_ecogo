@@ -35,17 +35,18 @@ public class MainController {
     @FXML private TableColumn<Material, String> colEstado;
     @FXML private TableColumn<Material, Integer> colPuntos;
 
-    @FXML
-    private void initialize() {
-        colCodigo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCodigo()));
-        colTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTipo()));
-        colRut.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCliente().getRut()));
-        colCliente.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCliente().getNombre()));
-        colSucursal.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getSucursal()));
-        colPeso.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getPesoGramos()));
-        colDetalle.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getDetalle()));
-        colEstado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEstado()));
-        colPuntos.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().calcularPuntos()));
-        tabla.setItems(materiales);
-        tabla.setPlaceholder(new Label("No hay materiales para mostrar."));
-    }
+    //@FXML
+    //private void initialize() {
+    //    colCodigo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCodigo()));
+    //    colTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTipo()));
+    //    colRut.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCliente().getRut()));
+    //    colCliente.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCliente().getNombre()));
+    //    colSucursal.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getSucursal()));
+    //    colPeso.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getPesoGramos()));
+    //    colDetalle.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getDetalle()));
+    //    colEstado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEstado()));
+     //   colPuntos.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().calcularPuntos()));
+    //    tabla.setItems(materiales);
+    //    tabla.setPlaceholder(new Label("No hay materiales para mostrar."));
+
+}
