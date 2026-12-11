@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="614.0" prefWidth="1026.0" style="-fx-font-size: 13;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <VBox prefHeight="44.0" prefWidth="994.0">
+         <children>
+            <Label prefHeight="37.0" prefWidth="176.0" style="-fx-font-size: 24; -fx-font-weight: bold;" text="ECO GO" />
+         </children>
+      </VBox>
+      <VBox prefHeight="44.0" prefWidth="994.0">
+         <children>
+            <HBox prefHeight="100.0" prefWidth="200.0">
+               <children>
+                  <Label prefHeight="37.0" prefWidth="69.0" style="-fx-font-size: 16;" text="BUSCAR:" />
+                  <TextField />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+   <padding>
+      <Insets bottom="16" left="16" right="16" top="16" />
+   </padding>
+   <opaqueInsets>
+      <Insets />
+   </opaqueInsets>
+</VBox>
