@@ -16,21 +16,22 @@
             <Label prefHeight="37.0" prefWidth="176.0" style="-fx-font-size: 24; -fx-font-weight: bold;" text="ECO GO" />
          </children>
       </VBox>
-      <VBox prefHeight="44.0" prefWidth="994.0">
+      <VBox prefHeight="25.0" prefWidth="994.0">
          <children>
-            <HBox prefHeight="100.0" prefWidth="200.0">
+            <HBox prefHeight="50.0" prefWidth="994.0">
                <children>
                   <Button fx:id="btnRegistrar" mnemonicParsing="false" text="Registrar" />
                   <Button fx:id="btnEditar" mnemonicParsing="false" text="Editar" />
                   <Button fx:id="btnAvanzar" mnemonicParsing="false" text="Avanzar estado" />
                   <Button fx:id="btnEliminar" mnemonicParsing="false" text="Eliminar" />
-                  <Label prefHeight="28.0" prefWidth="51.0" style="-fx-font-size: 12;" text="BUSCAR:" />
-                  <TextField fx:id="txtBuscar" />
+                  <Label prefHeight="27.0" prefWidth="70.0" style="-fx-font-size: 12;" text="      BUSCAR:" />
+                  <TextField fx:id="txtBuscar" prefHeight="27.0" prefWidth="266.0" />
                </children>
             </HBox>
          </children>
       </VBox>
-      <TableView prefHeight="200.0" prefWidth="200.0">
+      <Label fx:id="lblMensaje" prefHeight="34.0" prefWidth="51.0" style="-fx-font-size: 12;" />
+      <TableView fx:id="tabla" prefHeight="475.0" prefWidth="994.0">
         <columns>
           <TableColumn fx:id="colCodigo" prefWidth="86.00000190734863" text="Código" />
           <TableColumn fx:id="colTipo" prefWidth="81.33333587646484" text="Tipo" />
