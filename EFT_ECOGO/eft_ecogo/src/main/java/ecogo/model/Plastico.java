@@ -7,8 +7,8 @@ public class Plastico extends Material implements Preparable{
     private String resina;
     private boolean lavado;
 
-    public Plastico(Cliente cliente, String sucursal, int pesoGramos,String resina, boolean lavado) {
-        super (cliente, sucursal, pesoGramos);
+    public Plastico(Cliente cliente, String sucursal, int pesoGramos, String resina, boolean lavado) {
+        super(cliente, sucursal, pesoGramos);
         setResina(resina);
         this.lavado = lavado;
     }
@@ -28,24 +28,25 @@ public class Plastico extends Material implements Preparable{
     public void setResina(String resina) {
         this.resina = validarOpcion(resina, RESINAS,"el tipo de resina");}
 
-    public boolean isLavado(){return lavado;}
+    public boolean isLavado() {
+        return lavado;}
 
-    public void setLavado(boolean lavado){
+    public void setLavado(boolean lavado) {
         this.lavado = lavado;
     }
 
     @Override
-    public boolean estaPreparado(){
+    public boolean estaPreparado() {
         return lavado;
     }
 
     @Override
-    public String getTipo(){
+    public String getTipo() {
         return TIPO;
     }
 
     @Override
-    public int calcularPuntos(){
+    public int calcularPuntos() {
         int bonificacion  = 0;
         if(resina.equals(RESINA_PET)){
             bonificacion += BONIFICACION_PET;
@@ -57,8 +58,7 @@ public class Plastico extends Material implements Preparable{
     }
 
     @Override
-    public String getDetalle(){
-        return "Resina" + resina + "| Lavado" + (lavado ? "si" : "no");
+    public String getDetalle() {
+        return "Resina " + resina + " | Lavado: " + (lavado ? "sí" : "no");
     }
-
 }

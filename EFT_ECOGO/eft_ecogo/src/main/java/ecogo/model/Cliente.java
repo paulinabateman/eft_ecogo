@@ -14,15 +14,15 @@ public class Cliente {
         setTelefono(telefono);
     }
 
-    public String getRut(){
+    public String getRut() {
         return rut;
     }
 
     public void setRut(String rut){
         String valor = rut == null ? "" : rut.trim();
 
-        if (!valor.matches("\\d{8}")){
-            throw new IllegalArgumentException("El RUT debe tener 8 digitos, sin puntos, guion ni digito"
+        if (!valor.matches("\\d{8}")) {
+            throw new IllegalArgumentException("El RUT debe tener 8 dígitos, sin puntos, guion ni dígito"
                         + "Verificador. Si es menor a 10 millones, anteponga un 0 (ej.: 08765432).");
         }
 
@@ -41,7 +41,8 @@ public class Cliente {
 
     public void setNombre(String nombre){
         String valor = nombre == null ? ""  : nombre.trim();
-        if(valor.length() < 3 || valor.length() > 80){
+
+        if(valor.length() < 3 || valor.length() > 80) {
             throw  new IllegalArgumentException("El nombre  del cliente debe tener entre 3 y 80 caracteres");
         }
         this.nombre = valor;
@@ -54,7 +55,7 @@ public class Cliente {
     public  void setTelefono(String telefono){
         String valor = telefono == null ? "" : telefono.trim();
         if(!valor.matches("9\\d{8}")) {
-            throw new IllegalArgumentException("El telefono debe tener 9 digitos y comenzar con 9 (ej.: 912345678).");
+            throw new IllegalArgumentException("El teléfono debe tener 9 dígitos y comenzar con 9 (ej.: 912345678).");
         }
         this.telefono = valor;
     }

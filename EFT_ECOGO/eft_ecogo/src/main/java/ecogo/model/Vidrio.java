@@ -17,8 +17,8 @@ public class Vidrio extends Material{
     public static final String TIPO = "Vidrio";
     public static final List<String> COLORES = List.of("Transparente", "De color");
 
-    public static final int TASA_POR_KG = 150;
-    public static final int BONIFICACION_RETORNABLE = 15;
+    private static final int TASA_POR_KG = 150;
+    private static final int BONIFICACION_RETORNABLE = 15;
 
 
     public String getColor(){
@@ -44,7 +44,7 @@ public class Vidrio extends Material{
 
     @Override
     public int calcularPuntos() {
-        if( retornable){
+        if(retornable) {
             return  calcularConBonificacion(TASA_POR_KG, BONIFICACION_RETORNABLE);
         }
         return calcularConBonificacion(TASA_POR_KG);
@@ -52,6 +52,6 @@ public class Vidrio extends Material{
 
     @Override
     public String getDetalle() {
-        return "Color" + color + "|Retornable:" + (retornable ? "si" : "no");
+        return "Color " + color + " | Retornable: " + (retornable ? "sí" : "no");
     }
 }
