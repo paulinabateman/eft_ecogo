@@ -1,5 +1,7 @@
 package ecogo.model;
 
+import java.util.Objects;
+
 public class Cliente {
 
     Private String rut;
@@ -27,6 +29,42 @@ public class Cliente {
         }
         this.rut = valor;
     }
+    public String getNombre() {
+        return nombre;
+    }
 
+    public void setNombre(String nombre){
+        String valor = nombre == null ? ""  : nombre.trim();
+        if(valor.length() < 3 || valor.length() > 80){
+            throw  new IllegalArgumentException("El nombre  del cliente debe tener entre 3 y 80 caracteres");
+        }
+        this.nombre = valor;
+    }
 
+    public String getTelefono(){
+        return telefono;
+    }
+
+    public  void setTelefono(String telefono){
+        String valor = telefono == null ? "" : telefono.trim();
+        if(!valor.matches("9\\d{8}")) {
+            throw new IllegalArgumentException("El telefono debe tener 9 digitos y comenzar con 9 (ej.: 912345678).");
+        }
+        this.telefono = valor;
+    }
+
+    @Override
+    public boolean equals(Object otro){
+        return otro instanceof Cliente cliente && rut.equals(cliente.rut);
+    }
+
+    @Override
+    public int hashCode(){
+        return Objects.hash(rut);
+    }
+
+    @Override
+    public String toString(){
+        return nombre + "(" + rut + ")";
+    }
 }
