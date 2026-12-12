@@ -14,7 +14,7 @@ public class Aluminio extends Material implements Preparable {
     }
 
     public static final String TIPO = "Aluminio";
-    public static final List<String> ENVASES = List.of("Lata", "otro");
+    public static final List<String> ENVASES = List.of("Lata", "Otro");
 
     private static final int TASA_POR_KG = 1200;
 
@@ -54,7 +54,7 @@ public class Aluminio extends Material implements Preparable {
 
     @Override
     public String getDetalle() {
-        return "Envase" + envase + "| Compactado" + (compactado ? "si" : "no");
+        return "Envase" + envase + " | Compactado:" + (compactado ? "sí" : "no");
 
     }
 }

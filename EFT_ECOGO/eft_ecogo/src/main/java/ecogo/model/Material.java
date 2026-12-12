@@ -10,7 +10,7 @@ public abstract class Material {
     private int pesoGramos;
     private String estado;
 
-    protected Material(Cliente cliente, String sucursal, int PesoGramos) {
+    protected Material(Cliente cliente, String sucursal, int pesoGramos) {
         setCliente(cliente);
         setSucursal(sucursal);
         setPesoGramos(pesoGramos);
@@ -24,7 +24,7 @@ public abstract class Material {
     public static final List<String> ESTADOS = List.of("Registrado", "Verificado", "Acreditado");
     public static final List<String> TIPOS = List.of(Plastico.TIPO, Aluminio.TIPO, Vidrio.TIPO);
 
-    public static final String FORMATO_CODIGO = "RED-\\d{4}";
+    private static final String FORMATO_CODIGO = "REC-\\d{4}";
 
     public abstract String getTipo();
 
@@ -34,19 +34,19 @@ public abstract class Material {
 
 
 
-    protected  int calcularConBonificacion(int tasaPorkg, int porcentajeBonificacion) {
-        long numerador = (long) pesoGramos * tasaPorkg * (100 +porcentajeBonificacion);
+    protected  int calcularConBonificacion(int tasaPorKg, int porcentajeBonificacion) {
+        long numerador = (long) pesoGramos * tasaPorKg * (100 + porcentajeBonificacion);
         return (int) Math.round(numerador / 100_000.0);
     }
 
-    protected  int calcularConBonificacion(int tasaPorkg) {
-        return calcularConBonificacion(tasaPorkg, 0);
+    protected  int calcularConBonificacion(int tasaPorKg) {
+        return calcularConBonificacion(tasaPorKg, 0);
     }
 
     protected static String validarOpcion(String valor, List<String> opciones, String nombre){
         if( valor == null || !opciones.contains(valor)){
-            throw new IllegalArgumentException("Debe seleccionar" + nombre +":"
-                    + String.join(",",opciones) + ".");
+            throw new IllegalArgumentException("Debe seleccionar " + nombre + ": "
+                    + String.join(", ", opciones) + ".");
         }
         return valor;
     }
@@ -57,13 +57,13 @@ public abstract class Material {
 
     public String siguienteEstado(){
         if (!esModificable()) {
-            throw new IllegalStateException("El material" + codigo + "ya esta" + estado
-                    + ": no puede cambiar de estado");
+            throw new IllegalStateException("El material " + codigo + " ya está" + estado
+                    + ": no puede cambiar de estado.");
         }
         return ESTADOS.get(ESTADOS.indexOf(estado) + 1);
     }
 
-    public boolean permiteCambio(String nuevo) {
+    public boolean permiteCambioA(String nuevo) {
         return estado.equals(nuevo) || (esModificable() && siguienteEstado().equals(nuevo));
     }
 
@@ -73,13 +73,13 @@ public abstract class Material {
             return;
         }
         if (!esModificable()) {
-            throw new IllegalStateException("El material" + codigo + "ya esta" + estado
-            + ":no puede cambiar de estado.");
+            throw new IllegalStateException("El material" + codigo + "ya está" + estado
+            + ": no puede cambiar de estado.");
         }
 
-        if(!permiteCambio(nuevo)){
-            throw new IllegalStateException("El estado solo puede avanzar de" + estado + "a"
-            + siguienteEstado() + ";no puede pasar a" + nuevo +  ".");
+        if(!permiteCambioA(nuevo)){
+            throw new IllegalStateException("El estado solo puede avanzar de" + estado + " a "
+            + siguienteEstado() + "; no puede pasar a " + nuevo +  ".");
         }
         this.estado= nuevo;
     }
@@ -90,10 +90,10 @@ public abstract class Material {
 
     public void setCodigo(String codigo){
         if (this.codigo != null){
-            throw new IllegalArgumentException("El codigo "+ this.codigo + " no puede modificarse.");
+            throw new IllegalArgumentException("El código " + this.codigo + " no puede modificarse.");
         }
-        if(codigo ==null || !codigo.matches(FORMATO_CODIGO)){
-            throw new IllegalArgumentException("El codigo debe tener el formato REC-0000 (ej.: REC-0001).");
+        if(codigo == null || !codigo.matches(FORMATO_CODIGO)){
+            throw new IllegalArgumentException("El código debe tener el formato REC-0000 (ej.: REC-0001).");
         }
         this.codigo = codigo;
     }
@@ -102,8 +102,8 @@ public abstract class Material {
         return cliente;
     }
 
-    public void setCliente(Cliente cliente){
-        if(cliente == null){
+    public void setCliente(Cliente cliente) {
+        if(cliente == null) {
             throw new IllegalArgumentException("Debe indicar el cliente que entrega el material.");
         }
         this.cliente = cliente;
@@ -113,7 +113,7 @@ public abstract class Material {
         return sucursal;
     }
 
-    public void setSucursal(String sucursal){
+    public void setSucursal(String sucursal) {
         this.sucursal = validarOpcion(sucursal, SUCURSALES, "la sucursal");
     }
 
@@ -123,7 +123,7 @@ public abstract class Material {
 
     public void setPesoGramos(int pesoGramos){
         if (pesoGramos< PESO_MINIMO || pesoGramos > PESO_MAXIMO) {
-            throw new IllegalArgumentException("El peso debe estar entre 100 y 50.000 gramos");
+            throw new IllegalArgumentException("El peso debe estar entre 100 y 50.000 gramos.");
         }
         this.pesoGramos = pesoGramos;
     }
@@ -138,6 +138,6 @@ public abstract class Material {
 
     @Override
     public String toString(){
-        return getTipo()+ " " + (codigo == null ? "(sin codigo)" : codigo);
+        return getTipo() + " " + (codigo == null ? "(sin código)" : codigo);
     }
 }
