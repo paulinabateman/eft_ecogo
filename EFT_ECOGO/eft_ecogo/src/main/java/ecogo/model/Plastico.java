@@ -32,7 +32,7 @@ public class Plastico extends Material implements Preparable{
 
     public void setLavado(boolean lavado){
         this.lavado = lavado;
-    }pl
+    }
 
     @Override
     public boolean estaPreparado(){

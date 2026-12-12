@@ -47,7 +47,7 @@ public class Vidrio extends Material{
         if( retornable){
             return  calcularConBonificacion(TASA_POR_KG, BONIFICACION_RETORNABLE);
         }
-        return calcularConBonificacion(TASA_POR_KG, BONIFICACION_RETORNABLE);
+        return calcularConBonificacion(TASA_POR_KG);
     }
 
     @Override
