@@ -32,7 +32,9 @@ public abstract class Material {
 
     public abstract String getDetalle();
 
-    protected  int caulcularConBonificacion(int tasaPorkg, int porcentajeBonificacion) {
+
+
+    protected  int calcularConBonificacion(int tasaPorkg, int porcentajeBonificacion) {
         long numerador = (long) pesoGramos * tasaPorkg * (100 +porcentajeBonificacion);
         return (int) Math.round(numerador / 100_000.0);
     }

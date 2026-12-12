@@ -1,8 +1,4 @@
- package ecogo.model;
-
-import ecogo.model.Cliente;
-import ecogo.model.Material;
-import ecogo.model.Preparable;
+package ecogo.model;
 
 import java.util.List;
 
