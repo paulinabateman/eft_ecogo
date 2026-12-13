@@ -27,7 +27,7 @@ public class ConexionBD {
             try {
                 conexion.close();
             } catch (SQLException e) {
-                throw new RuntimeException(e);
+                System.err.println("No fue posible cerrar la conexión: " + e.getMessage());
             }
         }
     }
