@@ -41,7 +41,7 @@ public class MaterialRepository {
 
     public void actualizar(Material material) throws PersistenciaException {
         Material guardado = obtenerModificable(material.getCodigo(), "editarse");
-        if (guardado.permiteCambioA(material.getEstado())) {
+        if (!guardado.permiteCambioA(material.getEstado())) {
             throw new IllegalStateException("El estado solo puede avanzar de " + guardado.getEstado()
                     + " a " + guardado.siguienteEstado() + ".");
         }
