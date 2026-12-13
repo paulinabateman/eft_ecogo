@@ -1,5 +1,6 @@
 package ecogo.controller;
 
+import ecogo.App;
 import ecogo.dao.PersistenciaException;
 import ecogo.model.Material;
 import ecogo.repository.MaterialRepository;
