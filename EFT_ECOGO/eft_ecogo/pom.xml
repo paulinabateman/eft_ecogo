@@ -27,11 +27,16 @@
             <artifactId>javafx-fxml</artifactId>
             <version>${javafx.version}</version>
         </dependency>
-
-        <!-- ==========================================================
-             EP3: agrega aquí la dependencia del conector JDBC del
-             motor de base de datos que utilices (MySQL u Oracle).
-             ========================================================== -->
+         <dependency>
+            <groupId>com.oracle.database.jdbc</groupId>
+            <artifactId>ojdbc11</artifactId>
+            <version>${oracle.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.oracle.database.security</groupId>
+            <artifactId>oraclepki</artifactId>
+            <version>${oracle.version}</version>
+        </dependency>
 
     </dependencies>
 </project>
