@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="549.0" prefWidth="515.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="515.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ecogo.controller.RegistroController">
     <padding>
         <Insets bottom="16" left="16" right="16" top="16" />
     </padding>
@@ -36,7 +36,7 @@
             <Label prefHeight="17.0" prefWidth="115.0" text="Sucursal" GridPane.rowIndex="2" />
             <Label prefHeight="17.0" prefWidth="115.0" text="Peso en gramos" GridPane.rowIndex="3" />
             <Label prefHeight="17.0" prefWidth="115.0" text="Estado" GridPane.rowIndex="4" />
-            <TextField fx:id="txtCodigo" prefHeight="25.0" prefWidth="169.0" GridPane.columnIndex="1" />
+            <TextField fx:id="txtCodigo" editable="false" prefHeight="25.0" prefWidth="169.0" GridPane.columnIndex="1" />
             <ComboBox fx:id="cbTipo" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
             <ComboBox fx:id="cbSucursal" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
             <TextField fx:id="txtPeso" GridPane.columnIndex="1" GridPane.rowIndex="3" />
@@ -48,8 +48,8 @@
          <columnConstraints>
             <ColumnConstraints hgrow="SOMETIMES" maxWidth="295.3333740234375" minWidth="10.0" prefWidth="52.666676839192704" />
             <ColumnConstraints hgrow="SOMETIMES" maxWidth="433.9999694824219" minWidth="10.0" prefWidth="238.66665649414062" />
-            <ColumnConstraints hgrow="SOMETIMES" maxWidth="433.9999694824219" minWidth="10.0" prefWidth="103.33331807454425" />
-            <ColumnConstraints hgrow="SOMETIMES" maxWidth="433.9999694824219" minWidth="10.0" prefWidth="92.66666666666669" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="433.9999694824219" minWidth="10.0" prefWidth="136.00002441406252" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="433.9999694824219" minWidth="0.0" prefWidth="57.5999755859375" />
          </columnConstraints>
          <rowConstraints>
             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
@@ -71,10 +71,11 @@
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Button fx:id="btnCliente" mnemonicParsing="false" prefHeight="25.0" prefWidth="89.0" text="Buscar cliente" GridPane.columnIndex="1" />
+                  <Button fx:id="btnCliente" mnemonicParsing="false" onAction="#onBuscarCliente" prefHeight="25.0" prefWidth="89.0" text="Buscar cliente" GridPane.columnIndex="1" />
                   <TextField fx:id="txtRut" prefHeight="25.0" prefWidth="169.0" />
                </children>
             </GridPane>
+            <Label fx:id="lblCliente" prefHeight="18.0" prefWidth="190.0" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.rowIndex="2" />
          </children>
       </GridPane>
       <Label prefHeight="47.0" prefWidth="161.0" style="-fx-font-weight: bold;" text="Datos tipo de material" />
@@ -104,19 +105,21 @@
             <CheckBox fx:id="chkRetornable" mnemonicParsing="false" text="Retornable" GridPane.columnIndex="4" GridPane.rowIndex="2" />
          </children>
       </GridPane>
-      <GridPane prefHeight="54.0" prefWidth="483.0">
+      <GridPane prefHeight="66.0" prefWidth="483.0">
         <columnConstraints>
             <ColumnConstraints hgrow="SOMETIMES" maxWidth="322.0" minWidth="10.0" prefWidth="322.0" />
           <ColumnConstraints hgrow="SOMETIMES" maxWidth="155.66668701171875" minWidth="10.0" prefWidth="87.33333333333337" />
           <ColumnConstraints hgrow="SOMETIMES" maxWidth="125.3333740234375" minWidth="10.0" prefWidth="73.3333740234375" />
         </columnConstraints>
         <rowConstraints>
-            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="22.599951171875" minHeight="5.399975585937501" prefHeight="5.399975585937501" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="44.6000244140625" minHeight="10.0" prefHeight="31.800030517578122" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="41.39998779296875" minHeight="10.0" prefHeight="27.79996948242188" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <Button fx:id="btnCancelar" mnemonicParsing="false" text="Cancelar" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-            <Button fx:id="btnGuardar" mnemonicParsing="false" text="Guardar" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Button fx:id="btnCancelar" mnemonicParsing="false" onAction="#onCancelar" text="Cancelar" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+            <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#onGuardar" text="Guardar" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label fx:id="lblError" prefHeight="62.0" prefWidth="308.0" wrapText="true" GridPane.rowIndex="1" GridPane.rowSpan="2" />
          </children>
       </GridPane>
    </children>
