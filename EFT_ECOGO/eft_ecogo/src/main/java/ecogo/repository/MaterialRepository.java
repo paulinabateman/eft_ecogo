@@ -30,10 +30,10 @@ public class MaterialRepository {
     }
 
     public Optional<Cliente> buscarCliente(String rut) throws PersistenciaException {
-        return  clienteDAO.buscarPorRut(rut);
+        return clienteDAO.buscarPorRut(rut);
     }
 
-    public void registrar(Material material) throws  PersistenciaException {
+    public void registrar(Material material) throws PersistenciaException {
         asegurarCliente(material.getCliente());
         materialDAO.insertar(material);
         materiales.add(material);
@@ -73,7 +73,6 @@ public class MaterialRepository {
         }
         return resultado;
     }
-    //===========================================================666
 
     private Material obtenerModificable(String codigo, String accion) {
         for(Material material : materiales) {
