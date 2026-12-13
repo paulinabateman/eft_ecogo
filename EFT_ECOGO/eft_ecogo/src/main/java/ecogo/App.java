@@ -14,7 +14,7 @@ import java.net.URL;
 
 public class App extends Application {
 
-    private static final String VISTA_PRINCIPAL = "";
+    private static final String VISTA_PRINCIPAL = "/ecogo/view/main-view.fxml";
 
     @Override
     public void start(Stage stage) throws Exception{
