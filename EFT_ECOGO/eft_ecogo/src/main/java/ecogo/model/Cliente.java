@@ -22,8 +22,8 @@ public class Cliente {
         String valor = rut == null ? "" : rut.trim();
 
         if (!valor.matches("\\d{8}")) {
-            throw new IllegalArgumentException("El RUT debe tener 8 dígitos, sin puntos, guion ni dígito"
-                        + "Verificador. Si es menor a 10 millones, anteponga un 0 (ej.: 08765432).");
+            throw new IllegalArgumentException("El RUT debe tener 8 dígitos, sin puntos, guion ni dígito "
+                        + "verificador. Si es menor a 10 millones, anteponga un 0 (ej.: 08765432).");
         }
 
         int numero = Integer.parseInt(valor);
