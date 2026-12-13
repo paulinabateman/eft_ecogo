@@ -57,14 +57,14 @@ public abstract class Material {
 
     public String siguienteEstado(){
         if (!esModificable()) {
-            throw new IllegalStateException("El material " + codigo + " ya está" + estado
+            throw new IllegalStateException("El material " + codigo + " ya está " + estado
                     + ": no puede cambiar de estado.");
         }
         return ESTADOS.get(ESTADOS.indexOf(estado) + 1);
     }
 
     public boolean permiteCambioA(String nuevo) {
-        return !estado.equals(nuevo) && (!esModificable() || !siguienteEstado().equals(nuevo));
+        return estado.equals(nuevo) || (esModificable() && siguienteEstado().equals(nuevo));
     }
 
     public void cambiarEstado(String nuevo){
@@ -73,12 +73,12 @@ public abstract class Material {
             return;
         }
         if (!esModificable()) {
-            throw new IllegalStateException("El material" + codigo + "ya está" + estado
+            throw new IllegalStateException("El material " + codigo + " ya está " + estado
             + ": no puede cambiar de estado.");
         }
 
-        if(permiteCambioA(nuevo)){
-            throw new IllegalStateException("El estado solo puede avanzar de" + estado + " a "
+        if(!permiteCambioA(nuevo)){
+            throw new IllegalStateException("El estado solo puede avanzar de " + estado + " a "
             + siguienteEstado() + "; no puede pasar a " + nuevo +  ".");
         }
         this.estado= nuevo;
