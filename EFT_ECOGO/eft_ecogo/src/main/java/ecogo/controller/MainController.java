@@ -104,13 +104,12 @@ public class MainController {
         try {
             repository.cargar();
             refrescarTabla();
-            mostrarMensaje("Se caragaron " + repository.listar().size() + " materiales desde la bese de datos.");
+            mostrarMensaje("Se cargaron " + repository.listar().size() + " materiales desde la base de datos.");
         } catch (PersistenciaException e) {
             refrescarTabla();
             mostrarError(e.getMessage());
         }
     }
-    //acciones-----66
 
     @FXML
     private void onRegistrar() {
@@ -124,7 +123,7 @@ public class MainController {
             refrescarTabla();
             tabla.getSelectionModel().select(material);
             mostrarMensaje("Material " + material.getCodigo() + " registrado: "
-                    + formatear(material.calcularPuntos()) + "puntos.");
+                    + formatear(material.calcularPuntos()) + " puntos.");
 
         } catch (PersistenciaException e) {
             mostrarError(e.getMessage());
@@ -153,7 +152,7 @@ public class MainController {
             repository.actualizar(material);
             refrescarTabla();
             tabla.getSelectionModel().select(material);
-            mostrarMensaje("Material " + material.getCodigo() + " actualizar:"
+            mostrarMensaje("Material " + material.getCodigo() + " actualizado: "
                     + formatear(material.calcularPuntos()) + " puntos.");
         } catch (IllegalStateException | PersistenciaException e) {
             mostrarError(e.getMessage());
@@ -178,14 +177,14 @@ public class MainController {
     }
 
     @FXML
-    private void OnEliminar() {
+    private void onEliminar() {
         Material seleccionado = tabla.getSelectionModel().getSelectedItem();
         if (seleccionado == null) {
             mostrarError("Seleccione en la tabla el material que desea eliminar.");
             return;
         }
         if (!seleccionado.esModificable()) {
-            mostrarError("El mensaje" + seleccionado.getCodigo() + " está " + seleccionado.getEstado()
+            mostrarError("El material " + seleccionado.getCodigo() + " está " + seleccionado.getEstado()
                     + ": no puede eliminarse.");
             return;
         }
@@ -212,7 +211,7 @@ public class MainController {
 
     private Optional<Material> abrirFormulario(Material material) {
         try {
-            FXMLLoader loader = new FXMLLoader(App.class.getResource("view/material-form.fxml"));
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("/ecogo/view/registro-view.fxml"));
             Parent raiz = loader.load();
             RegistroController formulario = loader.getController();
             formulario.inicializar(repository, material);
