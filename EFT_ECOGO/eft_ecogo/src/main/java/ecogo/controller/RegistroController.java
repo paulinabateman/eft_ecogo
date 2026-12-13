@@ -9,11 +9,9 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 
 import java.util.Optional;
-
 
 
 public class RegistroController {
@@ -27,13 +25,10 @@ public class RegistroController {
     @FXML private ComboBox<String> cbSucursal;
     @FXML private TextField txtPeso;
     @FXML private ComboBox<String> cbEstado;
-    @FXML private GridPane panePlastico;
     @FXML private ComboBox<String> cbResina;
     @FXML private CheckBox chkLavado;
-    @FXML private GridPane paneAluminio;
     @FXML private ComboBox<String> cbEnvase;
     @FXML private CheckBox chkCompactado;
-    @FXML private GridPane paneVidrio;
     @FXML private ComboBox<String> cbColor;
     @FXML private CheckBox chkRetornable;
     @FXML private Label lblError;
@@ -191,9 +186,16 @@ public class RegistroController {
 
     private  void actualizarCamposPorTipo() {
         String tipo = cbTipo.getValue();
-        panePlastico.setDisable(!Plastico.TIPO.equals(tipo));
-        paneAluminio.setDisable(!Aluminio.TIPO.equals(tipo));
-        paneVidrio.setDisable(!Vidrio.TIPO.equals(tipo));
+        boolean esPlastico = Plastico.TIPO.equals(tipo);
+        boolean esAluminio = Aluminio.TIPO.equals(tipo);
+        boolean esVidrio = Vidrio.TIPO.equals(tipo);
+        cbResina.setDisable(!esPlastico);
+        chkLavado.setDisable(!esPlastico);
+        cbEnvase.setDisable(!esAluminio);
+        chkCompactado.setDisable(!esAluminio);
+        cbColor.setDisable(!esVidrio);
+        chkRetornable.setDisable(!esVidrio);
+
     }
 
     private void cerrar() {
