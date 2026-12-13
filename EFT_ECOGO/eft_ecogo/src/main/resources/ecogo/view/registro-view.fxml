@@ -119,7 +119,7 @@
          <children>
             <Button fx:id="btnCancelar" mnemonicParsing="false" onAction="#onCancelar" text="Cancelar" GridPane.columnIndex="2" GridPane.rowIndex="1" />
             <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#onGuardar" text="Guardar" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-            <Label fx:id="lblError" prefHeight="62.0" prefWidth="308.0" wrapText="true" GridPane.rowIndex="1" GridPane.rowSpan="2" />
+            <Label fx:id="lblError" prefHeight="62.0" prefWidth="308.0" textFill="#c62828" wrapText="true" GridPane.rowIndex="1" GridPane.rowSpan="2" />
          </children>
       </GridPane>
    </children>
