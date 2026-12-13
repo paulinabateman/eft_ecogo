@@ -54,7 +54,7 @@ public class Aluminio extends Material implements Preparable {
 
     @Override
     public String getDetalle() {
-        return "Envase" + envase + " | Compactado:" + (compactado ? "sí" : "no");
+        return "Envase " + envase + " | Compactado: " + (compactado ? "sí" : "no");
 
     }
 }
