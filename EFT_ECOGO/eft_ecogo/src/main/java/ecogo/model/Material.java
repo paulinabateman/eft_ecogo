@@ -64,7 +64,7 @@ public abstract class Material {
     }
 
     public boolean permiteCambioA(String nuevo) {
-        return estado.equals(nuevo) || (esModificable() && siguienteEstado().equals(nuevo));
+        return !estado.equals(nuevo) && (!esModificable() || !siguienteEstado().equals(nuevo));
     }
 
     public void cambiarEstado(String nuevo){
@@ -77,7 +77,7 @@ public abstract class Material {
             + ": no puede cambiar de estado.");
         }
 
-        if(!permiteCambioA(nuevo)){
+        if(permiteCambioA(nuevo)){
             throw new IllegalStateException("El estado solo puede avanzar de" + estado + " a "
             + siguienteEstado() + "; no puede pasar a " + nuevo +  ".");
         }
