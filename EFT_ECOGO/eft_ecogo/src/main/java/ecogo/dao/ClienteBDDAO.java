@@ -27,26 +27,24 @@ public class ClienteBDDAO implements ClienteDAO {
                 }
                 return Optional.empty();
             }
-            catch (SQLException e) {
-                throw new PersistenciaException("No fue posible buscar el cliente. " + e.getMessage(), e);
-            }
-        } catch (Exception e) {
-            throw new RuntimeException(e);
+        } catch (SQLException e) {
+            throw new PersistenciaException("No fue posible buscar el cliente. " + e.getMessage(), e);
         }
     }
+
 
     @Override
     public void insertar(Cliente cliente) throws PersistenciaException {
         try (Connection con = ConexionBD.getConnection();
              PreparedStatement ps = con.prepareStatement(SQL_INSERTAR)) {
-            ps.setString(1,cliente.getRut());
+            ps.setString(1, cliente.getRut());
             ps.setString(2, cliente.getNombre());
             ps.setString(3, cliente.getTelefono());
             if (ps.executeUpdate() != 1) {
                 throw new SQLException("No se inserto el cliente.");
             }
         } catch (SQLException e) {
-            throw new PersistenciaException("No fue posible el cliente." + e.getMessage(), e);
+            throw new PersistenciaException("No fue posible registrar el cliente. " + e.getMessage(), e);
         }
     }
 
