@@ -22,7 +22,7 @@ public class App extends Application {
         if (vista == null){
             throw new IllegalStateException("No se encontró la vista principal: " + VISTA_PRINCIPAL);
         }
-        FXMLLoader loader = new FXMLLoader();
+        FXMLLoader loader = new FXMLLoader(vista);
         Parent root = loader.load();
 
         MaterialRepository repository = new MaterialRepository(new MaterialBDDAO(), new ClienteBDDAO());
