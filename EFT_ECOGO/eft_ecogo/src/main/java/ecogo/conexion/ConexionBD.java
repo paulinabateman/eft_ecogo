@@ -8,12 +8,11 @@ import java.sql.SQLException;
 
 public class ConexionBD {
 
-    private static final String SERVICIO = "";
-    private static final String URL = "" + SERVICIO;
-    private static final String USUARIO = "";
-    private static final String CLAVE = "";
-
-    private static final String CARPETA_WALLET = "";
+    private static final String SERVICIO = "oraclepoo_low";
+    private static final String URL = "jdbc:oracle:thin:@" + SERVICIO;
+    private static final String USUARIO = "ADMIN";
+    private static final String CLAVE = "EcoGO2026";
+    private static final String CARPETA_WALLET = "Wallet_OraclePOO";
 
     private ConexionBD() {
     }
